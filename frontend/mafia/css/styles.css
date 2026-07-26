@@ -1,0 +1,102 @@
+/* ───────────────── Global Root & Themes ───────────────── */
+:root {
+    --mafia-bg: #0f1115;
+    --mafia-surface: #1a1d24;
+    --mafia-primary: #e74c3c;
+    --mafia-text: #f5f5f5;
+    --mafia-muted: #9aa0a6;
+    --mafia-border: #2a2e36;
+    --mafia-success: #2ecc71;
+    --mafia-warning: #f39c12;
+}
+.mafia-theme-light {
+    --mafia-bg: #f5f6fa;
+    --mafia-surface: #ffffff;
+    --mafia-primary: #c0392b;
+    --mafia-text: #2c3e50;
+    --mafia-muted: #7f8c8d;
+    --mafia-border: #e1e4e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: var(--mafia-bg); color: var(--mafia-text); }
+#app { min-height: 100vh; }
+
+/* ───────────────── main.js classes ───────────────── */
+.main-nav { background: var(--mafia-surface); padding: 15px 30px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--mafia-border); }
+.main-nav-title { font-size: 24px; font-weight: bold; color: var(--mafia-primary); }
+.main-nav-links button { background: none; border: none; color: var(--mafia-muted); margin-left: 20px; cursor: pointer; font-size: 16px; }
+.main-nav-links button:hover { color: var(--mafia-text); }
+.main-container { padding: 30px; max-width: 1400px; margin: 0 auto; }
+.main-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+
+/* ───────────────── landing.js classes ───────────────── */
+.landing-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: var(--mafia-bg); }
+.landing-card { background: var(--mafia-surface); padding: 40px; border-radius: 12px; width: 400px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.landing-title { text-align: center; color: var(--mafia-primary); margin-bottom: 30px; }
+.landing-input { width: 100%; padding: 12px; margin-bottom: 15px; background: var(--mafia-bg); border: 1px solid var(--mafia-border); border-radius: 6px; color: var(--mafia-text); }
+.landing-btn { width: 100%; padding: 12px; background: var(--mafia-primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-bottom: 10px; }
+.landing-btn-secondary { background: transparent; border: 1px solid var(--mafia-border); color: var(--mafia-text); }
+.landing-error { color: var(--mafia-primary); font-size: 14px; margin-bottom: 10px; }
+
+/* ───────────────── lobby.js classes ───────────────── */
+.lobby-panel { background: var(--mafia-surface); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+.lobby-panel-title { margin-bottom: 15px; color: var(--mafia-primary); }
+.lobby-btn-create { background: var(--mafia-primary); color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+.lobby-room-card { background: var(--mafia-surface); padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid var(--mafia-border); }
+
+/* ───────────────── room.js classes ───────────────── */
+.room-header { margin-bottom: 20px; }
+.room-player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+.room-player-card { background: var(--mafia-surface); padding: 15px; border-radius: 8px; text-align: center; border: 1px solid var(--mafia-border); }
+.room-btn-start { background: var(--mafia-success); color: white; padding: 12px 24px; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+.room-btn-start:disabled { background: var(--mafia-muted); cursor: not-allowed; }
+
+/* ───────────────── game.js classes ───────────────── */
+.game-container { display: flex; flex-direction: column; height: 100vh; }
+.game-header { background: var(--mafia-surface); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+.game-phase-indicator { font-size: 20px; font-weight: bold; color: var(--mafia-primary); }
+.game-main { display: flex; flex: 1; overflow: hidden; }
+.game-video-area { flex: 2; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; background: var(--mafia-bg); }
+.game-sidebar { flex: 1; display: flex; flex-direction: column; background: var(--mafia-surface); border-left: 1px solid var(--mafia-border); }
+.game-actions { padding: 20px; background: var(--mafia-surface); border-top: 1px solid var(--mafia-border); }
+.game-btn-action { background: var(--mafia-primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px; }
+
+/* ───────────────── chat.js classes ───────────────── */
+.chat-container { display: flex; flex-direction: column; height: 100%; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 15px; }
+.chat-message { margin-bottom: 10px; }
+.chat-message-user { font-weight: bold; color: var(--mafia-primary); }
+.chat-input-area { padding: 15px; border-top: 1px solid var(--mafia-border); display: flex; }
+.chat-input { flex: 1; padding: 10px; background: var(--mafia-bg); border: 1px solid var(--mafia-border); color: var(--mafia-text); border-radius: 4px; }
+.chat-btn-send { background: var(--mafia-primary); color: white; border: none; padding: 10px 15px; margin-left: 10px; cursor: pointer; border-radius: 4px; }
+
+/* ───────────────── webrtc.js classes ───────────────── */
+.webrtc-tile { background: var(--mafia-surface); border-radius: 8px; aspect-ratio: 16/9; display: flex; justify-content: center; align-items: center; position: relative; }
+.webrtc-tile video { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
+.webrtc-tile-name { position: absolute; bottom: 5px; left: 5px; background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+/* ───────────────── matchmaking.js classes ───────────────── */
+.matchmaking-panel { background: var(--mafia-surface); padding: 20px; border-radius: 8px; text-align: center; }
+.matchmaking-btn { background: var(--mafia-warning); color: black; padding: 15px; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; width: 100%; }
+
+/* ───────────────── statistics.js classes ───────────────── */
+.stats-card { background: var(--mafia-surface); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+
+/* ───────────────── moderation.js classes ───────────────── */
+.moderation-report { background: var(--mafia-surface); padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--mafia-primary); }
+.game-select { width: auto; margin: 0 10px; }
+.guest-form { margin-top: 15px; }
+.room-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.room-ready { border-left: 4px solid var(--mafia-success); }
+.room-not-ready { border-left: 4px solid var(--mafia-warning); }
+.game-timer { font-size: 18px; color: var(--mafia-warning); }
+.game-player-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap:10px; }
+.game-player-card { background: var(--mafia-surface); padding:10px; border-radius:6px; text-align:center; border:1px solid var(--mafia-border); }
+.game-player-dead { opacity:0.5; filter: grayscale(1); }
+.mafia-chat-toggle { margin-left: 10px; padding: 5px 10px; border:1px solid var(--mafia-border); background: transparent; color: var(--mafia-text); cursor:pointer; }
+.mafia-chat-toggle.active { background: var(--mafia-primary); color: white; }
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:1000; }
+.modal-box { background: var(--mafia-surface); padding:30px; border-radius:12px; max-width:500px; width:90%; }
+.modal-title { color: var(--mafia-primary); margin-bottom:15px; }
+.modal-close { margin-top:20px; background: var(--mafia-primary); border:none; padding:8px 20px; border-radius:4px; color:white; cursor:pointer; }
